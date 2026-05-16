@@ -1,0 +1,18 @@
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Reduce Temporal's internal noise to WARN so our logs stand out -->
+    <logger name="io.temporal" level="WARN"/>
+    <logger name="io.grpc" level="WARN"/>
+
+    <!-- Our application code at INFO -->
+    <logger name="dev.binarycoders.pizza" level="INFO"/>
+
+    <root level="WARN">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
